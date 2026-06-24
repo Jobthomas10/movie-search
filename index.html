@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse - Explore Movies & Series</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-film text-glow"></i>
+            <span>Cine<span class="highlight">Verse</span></span>
+        </div>
+        <nav class="nav-links">
+            <button id="navHomeBtn" class="nav-btn active">
+                <i class="fa-solid fa-house"></i> Home
+            </button>
+            <button id="navFavBtn" class="nav-btn">
+                <i class="fa-solid fa-heart"></i> Favorites
+                <span id="favBadge" class="fav-badge">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Hero Section / Title -->
+        <section class="hero-section">
+            <h1 class="main-title">Explore Your Next <span class="gradient-text">Adventure</span></h1>
+            <p class="subtitle">Search and catalog your favorite movies and TV shows instantly.</p>
+        </section>
+
+        <!-- Search and Filters Section -->
+        <section id="controlSection" class="control-panel">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search movies, TV shows, episodes...">
+                <button id="searchBtn" class="btn btn-primary">Search</button>
+            </div>
+            
+            <div class="filter-sort-options">
+                <!-- Type Filter -->
+                <div class="filter-group">
+                    <label for="typeFilter"><i class="fa-solid fa-sliders"></i> Type</label>
+                    <select id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="movie">Movies</option>
+                        <option value="series">Series</option>
+                        <option value="episode">Episodes</option>
+                    </select>
+                </div>
+
+                <!-- Sort Filter -->
+                <div class="filter-group">
+                    <label for="sortFilter"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort By</label>
+                    <select id="sortFilter">
+                        <option value="relevance">Relevance</option>
+                        <option value="year-desc">Newest First</option>
+                        <option value="year-asc">Oldest First</option>
+                        <option value="title-asc">Title (A-Z)</option>
+                        <option value="title-desc">Title (Z-A)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Listings View -->
+        <section class="movies-view">
+            <h2 id="viewTitle" class="section-title">Trending Discoveries</h2>
+            <div id="movies" class="movies-grid"></div>
+            
+            <!-- Loader & Pagination -->
+            <div class="pagination-container">
+                <div id="loader" class="loader hidden"></div>
+                <button id="loadMoreBtn" class="btn btn-secondary hidden">Load More</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Details Modal Overlay -->
+    <div id="movieModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button id="closeModalBtn" class="close-modal-btn" aria-label="Close details modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalBody" class="modal-body">
+                <!-- Dynamically filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
